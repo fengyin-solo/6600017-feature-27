@@ -133,50 +133,50 @@ function draw() {
       ctx.fillStyle = 'rgba(100,220,150,0.95)'
       ctx.fillText(label, x, y - 10 * store.zoom)
     }
-  }
 
-  // horizon azimuth ticks (always visible with horizon)
-  const azLabels = [
-    { az: 0, label: '北' },
-    { az: 45, label: '东北' },
-    { az: 90, label: '东' },
-    { az: 135, label: '东南' },
-    { az: 180, label: '南' },
-    { az: 225, label: '西南' },
-    { az: 270, label: '西' },
-    { az: 315, label: '西北' }
-  ]
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  const horizonR = (Math.PI / 2) * scale * 0.45
-  for (const { az, label } of azLabels) {
-    const azRad = az * Math.PI / 180
-    const x = cx + store.panX + (horizonR + 15 * store.zoom) * Math.sin(azRad)
-    const y = cy + store.panY - (horizonR + 15 * store.zoom) * Math.cos(azRad)
-    ctx.font = `bold ${12 * store.zoom}px system-ui`
-    const metrics = ctx.measureText(label)
-    const labelW = metrics.width + 10 * store.zoom
-    const labelH = 20 * store.zoom
-    const labelX = x - labelW / 2
-    const labelY = y - labelH / 2
-    ctx.fillStyle = 'rgba(0,20,10,0.75)'
-    ctx.beginPath()
-    ctx.roundRect(labelX, labelY, labelW, labelH, 4 * store.zoom)
-    ctx.fill()
-    ctx.fillStyle = 'rgba(100,220,150,0.95)'
-    ctx.fillText(label, x, y)
+    // horizon azimuth ticks
+    const azLabels = [
+      { az: 0, label: '北' },
+      { az: 45, label: '东北' },
+      { az: 90, label: '东' },
+      { az: 135, label: '东南' },
+      { az: 180, label: '南' },
+      { az: 225, label: '西南' },
+      { az: 270, label: '西' },
+      { az: 315, label: '西北' }
+    ]
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    const horizonR = (Math.PI / 2) * scale * 0.45
+    for (const { az, label } of azLabels) {
+      const azRad = az * Math.PI / 180
+      const x = cx + store.panX + (horizonR + 15 * store.zoom) * Math.sin(azRad)
+      const y = cy + store.panY - (horizonR + 15 * store.zoom) * Math.cos(azRad)
+      ctx.font = `bold ${12 * store.zoom}px system-ui`
+      const metrics = ctx.measureText(label)
+      const labelW = metrics.width + 10 * store.zoom
+      const labelH = 20 * store.zoom
+      const labelX = x - labelW / 2
+      const labelY = y - labelH / 2
+      ctx.fillStyle = 'rgba(0,20,10,0.75)'
+      ctx.beginPath()
+      ctx.roundRect(labelX, labelY, labelW, labelH, 4 * store.zoom)
+      ctx.fill()
+      ctx.fillStyle = 'rgba(100,220,150,0.95)'
+      ctx.fillText(label, x, y)
 
-    // small tick mark
-    const x1 = cx + store.panX + (horizonR - 5 * store.zoom) * Math.sin(azRad)
-    const y1 = cy + store.panY - (horizonR - 5 * store.zoom) * Math.cos(azRad)
-    const x2 = cx + store.panX + (horizonR + 5 * store.zoom) * Math.sin(azRad)
-    const y2 = cy + store.panY - (horizonR + 5 * store.zoom) * Math.cos(azRad)
-    ctx.strokeStyle = 'rgba(100,220,150,0.6)'
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(x1, y1)
-    ctx.lineTo(x2, y2)
-    ctx.stroke()
+      // small tick mark
+      const x1 = cx + store.panX + (horizonR - 5 * store.zoom) * Math.sin(azRad)
+      const y1 = cy + store.panY - (horizonR - 5 * store.zoom) * Math.cos(azRad)
+      const x2 = cx + store.panX + (horizonR + 5 * store.zoom) * Math.sin(azRad)
+      const y2 = cy + store.panY - (horizonR + 5 * store.zoom) * Math.cos(azRad)
+      ctx.strokeStyle = 'rgba(100,220,150,0.6)'
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.moveTo(x1, y1)
+      ctx.lineTo(x2, y2)
+      ctx.stroke()
+    }
   }
 
   // constellation lines
